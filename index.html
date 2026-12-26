@@ -3,8 +3,16 @@
 <title>Gem's piano practice</title>
 <meta name="claude:search" content="A piano practice app with a playable on-screen keyboard. Learn songs from sheet music with lit keys and finger numbers, play them in time with a count-in, and drill scales, chords and note reading, or record free playing. Claret felt, black lacquer and white keys. Also known as a piano tutor, virtual keyboard, or learn-to-play music app.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gloock&display=swap">
+<meta name="theme-color" content="#8a1230">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gem's piano">
 <style>
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Gloock;src:url(fonts/gloock.woff2) format("woff2");font-weight:400;font-display:swap}
 :root{color-scheme:light;--felt:#8a1230;--deep:#650b21;--lac:#170a0d;--ink:#1f1014;--paper:#fff;--teal:#007a78;--lit:#3fd6c9;--brass:#efcf8c;--soft:#ffe3e8}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -474,5 +482,7 @@ spd(0);bpm(0);build();go(S.tab);sync();
 let sz=ks.clientWidth+'x'+$('sc').clientHeight;
 const ro=new ResizeObserver(()=>{const z=ks.clientWidth+'x'+innerHeight;if(z!==sz){sz=z;build();if(run){stop();begin()}if(tab==='read')read();else show()}});ro.observe(ks);
 }
+/* keep a copy on the device for offline use; needs a web address, not a file */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body></html>
